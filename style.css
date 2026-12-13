@@ -1,145 +1,512 @@
-*{
+
+/* ==========================================
+   1. GLOBAL SETTINGS
+========================================== */
+
+* {
     box-sizing: border-box;
-    margin:0;
-    color:black;
-    font-family: "Pixelify Sans", Arial;
+    margin: 0;
+    padding: 0;
+    font-family: "Pixelify Sans", Arial, sans-serif;
 }
 
-body{
-    background-color: lavender;
+:root {
+    --page-bg: lavender;
+    --card-bg: white;
+    --primary: #59738b;
+    --secondary: #b0c4de;
+    --accent: lightblue;
+    --text: #111111;
+    --muted: #526477;
+    --task-bg: #f2f6fa;
+    --border: #c5d3df;
+    --shadow: lightslategray;
+    --danger: #e58d8d;
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text);
     min-height: 100vh;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+    padding: 35px 15px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+
+/* ==========================================
+   2. DARK MODE
+========================================== */
+
+body.dark-mode {
+    --page-bg: #151d2b;
+    --card-bg: #222e40;
+    --primary: #405d7a;
+    --secondary: #344b64;
+    --accent: #466987;
+    --text: #f1f5fa;
+    --muted: #c1d0df;
+    --task-bg: #2c3b50;
+    --border: #52677e;
+    --shadow: #080e17;
+    --danger: #a95764;
+}
+
+
+/* ==========================================
+   3. MAIN CONTAINER
+========================================== */
+
+.todo-container {
+    width: 100%;
+    max-width: 650px;
+    background-color: var(--card-bg);
+    color: var(--text);
+    padding: 28px;
+    border-radius: 22px;
+    box-shadow: 10px 10px var(--shadow);
+    transition: background-color 0.25s;
+}
+
+
+/* ==========================================
+   4. HEADER
+========================================== */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-}
-.todo-container{
-    width:90%;
-    max-width: 550px;
-    background-color: white;
-    padding: 25px;
-    border-radius: 20px;
-    box-shadow: 10px 10px lightslategray;
-
-}
-.app-title{
-    font-size:25px;
-    font-weight: bold;
-}
-.app-desc{
-    font-size:20px;
-    padding-bottom: 10px;
+    gap: 15px;
+    margin-bottom: 25px;
 }
 
-.task-input-section{
-    border-radius: 30px;
-    width:100%;
-    padding:10px;
-    padding-left: 10px;
+.app-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
 }
-#task-input{
-    cursor:text;
-    background-color:lightblue;
-    color:white;
-    border-radius: 5px;
+
+.app-desc {
+    font-size: 19px;
+    color: var(--muted);
+    margin-top: 5px;
 }
-#task-input:focus{
-    background-color:white;
-    color:black;
-}
-#task-form{
-    display: flex;
-    flex-direction: row;
-    gap:10px
-}
-.filter-section{
-    display: flex;
-    flex-direction: row;
-    gap:10px;
-    padding-bottom:5px;
-}
-.filter-btn{
-    border-radius:5px;
-    background-color: lightblue;
+
+.theme-btn {
+    padding: 9px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--secondary);
+    color: var(--text);
     cursor: pointer;
-    height: 20px;
+    white-space: nowrap;
 }
-.filter-btn:hover{
-    background-color: rgb(184, 231, 247);
-    box-shadow:2px 2px gray;
-    height: fit-content;
-    width: fit-content;
+
+
+/* ==========================================
+   5. INPUT SECTION
+========================================== */
+
+.task-input-section {
+    margin-bottom: 20px;
 }
-#add-task-btn{
-    border-radius:5px;
-    background-color: lightblue;
+
+.task-input-section h2,
+.task-list-section h2,
+.task-stats h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: var(--text);
 }
-#add-task-btn:hover{
-    background-color: rgb(184, 231, 247);
-    box-shadow:2px 2px gray;
-}
-.task-list-section{
-    background-color:#59738b;
-    border-radius: 10px;
-    padding-left:10px;
-    padding-right:10px;
-    padding-bottom:10px;
-}
-.task-list{
-    padding:0;
-    list-style-type: none;
-    background-color: #b0c4de;
-    border-radius: 10px;
+
+#task-form {
     display: flex;
     flex-direction: column;
-    gap:10px;
-    width: 100%;
-    
-}
-
-.task-stats{
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap:1rem;
-    background-color: lightblue;
-    border-radius: 20px;
-    height: auto;
-    width: auto;
-}
-.task-stats-item{
-    padding:0;
-}
-.task-item {
-    display: flex;
-    align-items: center;
     gap: 10px;
+}
+
+label {
+    font-size: 15px;
+    color: var(--text);
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
     padding: 10px;
-    background-color: white;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background-color: var(--task-bg);
+    color: var(--text);
+    font-size: 15px;
 }
 
-.task-text {
-    flex: 1;
-    overflow-wrap: anywhere;
+input:focus,
+select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
-.completed {
-    text-decoration: line-through;
-    opacity: 0.6;
+.task-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
 }
 
-.delete-btn {
-    cursor: pointer;
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#add-task-btn {
+    padding: 11px;
     border: none;
-    border-radius: 5px;
-    padding: 5px 10px;
-    background-color: lightcoral;
+    border-radius: 8px;
+    background-color: var(--primary);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
 }
 
-.active {
-    background-color: #59738b;
+
+/* ==========================================
+   6. BUTTON HOVER EFFECTS
+========================================== */
+
+button {
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   7. SEARCH
+========================================== */
+
+.search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   8. FILTER BUTTONS
+========================================== */
+
+.filter-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.filter-btn {
+    padding: 7px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background-color: var(--accent);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.filter-btn.active {
+    background-color: var(--primary);
     color: white;
 }
 
-@media (max-width:500px) {
-    
+
+/* ==========================================
+   9. TASK LIST
+========================================== */
+
+.task-list-section {
+    background-color: var(--primary);
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.task-list-section h2 {
+    color: white;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background-color: var(--task-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.task-details {
+    flex: 1;
+    min-width: 100px;
+}
+
+.task-text {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 7px;
+    align-items: center;
+}
+
+.task-tag {
+    font-size: 12px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background-color: var(--secondary);
+    color: var(--text);
+}
+
+.priority-high {
+    background-color: #efb0b0;
+    color: #501414;
+}
+
+.priority-medium {
+    background-color: #f2d59b;
+    color: #503600;
+}
+
+.priority-low {
+    background-color: #a8d8b2;
+    color: #124020;
+}
+
+.task-date {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.task-date.overdue {
+    color: #d43d3d;
+    font-weight: bold;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 6px 9px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: white;
+}
+
+.edit-btn {
+    background-color: #597da0;
+}
+
+.delete-btn {
+    background-color: var(--danger);
+}
+
+.empty-message {
+    color: white;
+    text-align: center;
+    padding: 12px 4px;
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   10. STATISTICS
+========================================== */
+
+.task-stats {
+    background-color: var(--secondary);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.stat-card {
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    color: var(--text);
+    font-size: 15px;
+}
+
+.clear-btn {
+    display: block;
+    width: 100%;
+    margin-top: 13px;
+    padding: 9px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--danger);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   11. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .todo-container {
+        padding: 19px;
+        border-radius: 16px;
+        box-shadow: 5px 5px var(--shadow);
+    }
+
+    .app-title {
+        font-size: 28px;
+    }
+
+    .app-desc {
+        font-size: 17px;
+    }
+
+    .task-options {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .filter-section {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .filter-btn {
+        padding: 9px 4px;
+        font-size: 13px;
+    }
+
+    .task-item {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .progress-info {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .app-header {
+        align-items: flex-start;
+    }
+
+    .theme-btn {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    .filter-btn {
+        font-size: 11px;
+    }
+
+    .task-text {
+        font-size: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
 }
