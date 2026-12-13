@@ -1,0 +1,145 @@
+*{
+    box-sizing: border-box;
+    margin:0;
+    color:black;
+    font-family: "Pixelify Sans", Arial;
+}
+
+body{
+    background-color: lavender;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.todo-container{
+    width:90%;
+    max-width: 550px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 10px 10px lightslategray;
+
+}
+.app-title{
+    font-size:25px;
+    font-weight: bold;
+}
+.app-desc{
+    font-size:20px;
+    padding-bottom: 10px;
+}
+
+.task-input-section{
+    border-radius: 30px;
+    width:100%;
+    padding:10px;
+    padding-left: 10px;
+}
+#task-input{
+    cursor:text;
+    background-color:lightblue;
+    color:white;
+    border-radius: 5px;
+}
+#task-input:focus{
+    background-color:white;
+    color:black;
+}
+#task-form{
+    display: flex;
+    flex-direction: row;
+    gap:10px
+}
+.filter-section{
+    display: flex;
+    flex-direction: row;
+    gap:10px;
+    padding-bottom:5px;
+}
+.filter-btn{
+    border-radius:5px;
+    background-color: lightblue;
+    cursor: pointer;
+    height: 20px;
+}
+.filter-btn:hover{
+    background-color: rgb(184, 231, 247);
+    box-shadow:2px 2px gray;
+    height: fit-content;
+    width: fit-content;
+}
+#add-task-btn{
+    border-radius:5px;
+    background-color: lightblue;
+}
+#add-task-btn:hover{
+    background-color: rgb(184, 231, 247);
+    box-shadow:2px 2px gray;
+}
+.task-list-section{
+    background-color:#59738b;
+    border-radius: 10px;
+    padding-left:10px;
+    padding-right:10px;
+    padding-bottom:10px;
+}
+.task-list{
+    padding:0;
+    list-style-type: none;
+    background-color: #b0c4de;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    width: 100%;
+    
+}
+
+.task-stats{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:1rem;
+    background-color: lightblue;
+    border-radius: 20px;
+    height: auto;
+    width: auto;
+}
+.task-stats-item{
+    padding:0;
+}
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.task-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.delete-btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    background-color: lightcoral;
+}
+
+.active {
+    background-color: #59738b;
+    color: white;
+}
+
+@media (max-width:500px) {
+    
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <title> To-do</title>
+        
+        <script src="script.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+        <link rel='stylesheet' href="style.css">
+    </head>
+    <body>
+        <main class="todo-container">
+            <h1 class="app-title">To-Do</h1>
+            <p class="app-desc"> What's todays plan ?</p>
+            <section class="task-input-section">
+                <form id="task-form">
+                    <label for="task-input">Task</label>
+                    <input type="text" id="task-input" name="New-task" placeholder="What needs to be done?" required>
+                    <button type="submit" id="add-task-btn">Enter</button>
+                </form>
+            </section>
+
+            <section class="filter-section">
+                <button type="button" id="filter-all" class="filter-btn">Filter-all</button>
+                <button type="button" id="filter-pending" class="filter-btn">Filter-pending</button>
+                <button id="filter-completed" class="filter-btn">Filter-completed</button>
+            </section>
+
+            <section class="task-list-section">
+                <h2>Your tasks</h2>
+                <ul id="task-list" class="task-list">
+                </ul>
+            </section>
+
+            <section class="task-stats">
+                <span class="task-stats-item" id="total-count">Total tasks</span>
+                <span class="task-stats-item" id="completed-count">Completed</span>
+                <span class="task-stats-item" id="pending-count">Pending</span>
+
+            </section>
+        </main>
+        
+    </body>
+
+
+
+
+
+
+
+
+
+</html>
